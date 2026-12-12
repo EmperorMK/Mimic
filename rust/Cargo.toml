@@ -1,0 +1,16 @@
+[package]
+name = "tg-interaction"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+grammers-client = "0.12"
+grammers-session = "0.12"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+# grammers-tl-types is one enormous generated file; optimizing it at -O3
+# needs more than the ~0.5 GiB this build box has left. Keep release mode for
+# our crate and compile the generated crate cheaply.
+[profile.release.package."grammers-tl-types"]
+opt-level = 0
+codegen-units = 1
