@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use anyhow::Context;
 use grammers_client::peer::Peer;
-use grammers_client::{Client, SenderPool};
+use grammers_client::{Client, SenderPool, SignInError};
 use grammers_session::storages::SqliteSession;
 
 #[tokio::main]
@@ -66,10 +66,19 @@ async fn login(client: &Client, cfg: &config::Config) -> anyhow::Result<()> {
     let token = client.request_login_code(&phone, &cfg.api_hash).await?;
     println!("login code sent to Telegram; enter it here (NOT in a Telegram chat):");
     let code = read_line("code: ")?;
-    let user = client
-        .sign_in(&token, &code)
-        .await
-        .map_err(|e| anyhow::anyhow!("sign-in failed: {e}"))?;
+    let user = match client.sign_in(&token, &code).await {
+        Ok(user) => user,
+        Err(SignInError::PasswordRequired(password_token)) => {
+            let hint = password_token.hint().unwrap_or("-");
+            println!("2FA password required (hint: {hint}); enter it here:");
+            let password = read_line("password: ")?;
+            client
+                .check_password(password_token, password.as_bytes())
+                .await
+                .map_err(|e| anyhow::anyhow!("2FA password check failed: {e}"))?
+        }
+        Err(e) => return Err(anyhow::anyhow!("sign-in failed: {e}")),
+    };
     println!("signed in as @{}", user.username().unwrap_or("-"));
     Ok(())
 }

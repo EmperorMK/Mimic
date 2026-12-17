@@ -22,7 +22,7 @@ Act as your Telegram user via MTProto. Rust port of the old Telethon scripts.
 
 1. `mimic login` reads the phone, calls `send_code_request`, and waits for the code
 2. The code arrives in the Telegram app (5 digits). Do NOT paste it in any Telegram chat (Telegram scans and invalidates it). Type it at the local terminal prompt; if it ever has to travel through a chat, send it split like `3x5x0x3x9`
-3. 2FA is not handled yet: disable it temporarily for the login, then re-enable
+3. 2FA: if enabled, `login` asks for the password after the code (it shows the hint); enter it at the terminal prompt
 
 ## Commands
 
