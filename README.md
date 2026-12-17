@@ -1,5 +1,7 @@
 # Mimic — Telegram as you
 
+[![Built with Ceraa](https://ceraa.auxlo.xyz/badge.svg)](https://ceraa.auxlo.xyz)
+
 Private skill to act as `@emperormk01` via MTProto. Same pattern as `x-interaction` but for Telegram.
 
 - Big disk: `/home/assistant/.config/telegram/user.session` (28K, 600 perms, 64G free)
