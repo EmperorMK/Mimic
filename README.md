@@ -1,5 +1,7 @@
 # Mimic - Telegram as you
 
+<p align="center"><img src="assets/mimic.jpg" alt="Mimic" width="640"></p>
+
 [![Built with Ceraa](https://ceraa.auxlo.xyz/badge.svg)](https://ceraa.auxlo.xyz)
 ![Rust](https://img.shields.io/badge/rust-stable-orange)
 ![Telegram](https://img.shields.io/badge/telegram-MTProto-26A5E4)
