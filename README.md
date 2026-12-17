@@ -1,4 +1,4 @@
-# tg-interaction — Telegram as you
+# Mimic — Telegram as you
 
 Private skill to act as `@emperormk01` via MTProto. Same pattern as `x-interaction` but for Telegram.
 

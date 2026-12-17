@@ -1,12 +1,12 @@
 ---
-name: tg-interaction
+name: Mimic
 description: >
   Interact with Telegram as your user via MTProto (Telethon). Send messages, list dialogs, act as @emperormk01. Uses persistent user.session on big disk. Triggers: "send tg message", "message on telegram", "list my chats", "tg as me".
 metadata:
   author: Auxlo XYZ
 ---
 
-# TG Interaction
+# Mimic
 
 Act as your Telegram user via MTProto. Like `x-interaction` but for Telegram.
 
@@ -20,13 +20,13 @@ Act as your Telegram user via MTProto. Like `x-interaction` but for Telegram.
 ## Auth Flow
 
 1. `api_id` + `api_hash` stored to vault (`telegram:api_id`, `telegram:api_hash`) and to `/home/assistant/.config/telegram/*`
-2. Phone `+2347034215810` → `send_code_request` → code via Telegram app (5 digits)
+2. Phone (kept in the vault, never committed) → `send_code_request` → code via Telegram app (5 digits)
 3. Do NOT paste raw 5-digit code in any Telegram chat (Telegram scans and invalidates). Send split like `3x5x0x3x9` or use QR
 4. QR path: `client.qr_login()` → `/tmp/tg_qr.png` → `Settings` → `Devices` → `Link Desktop Device` (60s)
 5. If `2FA` enabled, needs cloud password after QR/code. Disable 2FA temporarily or provide password off Telegram
 6. Session file `user.session` persists on `/home` (96G, 64G free) — survives workspace wipes, unlike `/workspace` (5.9G)
 
-Verified Sep 2026: `user.session` `28K` for `@emperormk01` `5967460976`, `HOME=/home/assistant` keeps browsers and sessions off small disk.
+Verified Sep 2026: `user.session` `28K` for `@emperormk01`, `HOME=/home/assistant` keeps browsers and sessions off small disk.
 
 ## Commands
 

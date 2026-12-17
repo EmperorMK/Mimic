@@ -1,0 +1,9 @@
+# Never commit session or credential files (see SKILL.md)
+user.session
+*.session
+*.session-journal
+api_id
+api_hash
+.env
+tg_qr*.png
+__pycache__/
